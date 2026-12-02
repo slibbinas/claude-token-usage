@@ -2,6 +2,8 @@
 
 A Claude Code mod: a pane beside the chat that shows which of your sessions is eating your plan limit.
 
+<img src="docs/pane.png" alt="The Token usage pane: 5-hour and weekly limits with a forecast, then the working sessions with their context bar and the tokens they used in the last hour and day" width="453">
+
 - **Plan limits**: the 5-hour and weekly windows, how full they are, when they reset, and a forecast at
   the current pace ("at this pace it runs out in 45 min (~14:20)" in red, the bar turning red with it).
 - **Sessions**: each session of the current account with its title, whether it is working right now (●),
@@ -31,6 +33,8 @@ claude plugin install token-usage --marketplace slibbinas/claude-token-usage
 
 - `/token-usage` opens or closes the pane.
 - In the desktop app, right-click a message in the chat and pick **Token usage pane**.
+
+<img src="docs/menu.png" alt="The right-click menu on a message, with the Token usage pane row" width="261">
 
 The pane refreshes every 60 seconds while it is open, and reads nothing while it is closed.
 
