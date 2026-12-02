@@ -72,6 +72,8 @@ test('the pane draws the limits and the sessions', async ($, on) => {
     expect((await ui.find({ type: 'Text', text: /^5-hour$/ }))?.text).toBe('5-hour')
     expect((await ui.find({ type: 'Text', text: /Release notes/ }))?.text).toBe('Release notes')
     expect((await ui.find({ type: 'Text', text: /^9\.0M$/ }))?.text).toBe('9.0M')
+    expect((await ui.find({ type: 'Text', text: /^by slibbinas/ }))?.text).toBe('by slibbinas ·')
+    expect((await ui.find({ type: 'Text', text: /costs your plan the most/ }))?.text).toContain('weighted by API price')
     await ui.unmount()
   }
 })

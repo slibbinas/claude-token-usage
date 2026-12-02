@@ -9,6 +9,8 @@ const PERIOD_MS = 60 * 1000
 const SHOWN = 25
 // "compact" is offered from this context fill on (the bar turns amber at 70 %, red at 90 %).
 const COMPACT_FROM = 70
+const REPO_URL = 'https://github.com/slibbinas/claude-token-usage'
+const AUTHOR_URL = 'https://github.com/slibbinas'
 
 const snapshot = atom({ plugin: 'token-usage', key: 'snapshot' } as const, null, { shape: 'snapshot-1' })
 const sortBy = atom({ plugin: 'token-usage', key: 'sortBy' } as const, 'hour' as Sort)
@@ -212,7 +214,7 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const els = $.ui.resolve(e)
-    const { Box, Text, Button } = els
+    const { Box, Text, Button, Link } = els
     // The terminal has no Svg: no bars there.
     const Svg = 'Svg' in els ? els.Svg : undefined
     // color: in place of the color by percent (a limit bar turns red when the pace will not last).
@@ -354,11 +356,28 @@ export const register: Register = on => {
           </Box>
         </Box>
 
-        <Text dimColor size="caption">
-          ● working (transcript changed in the last 2 min) · ○ idle · weighted tokens: input ×1, cache write ×1.25,
-          cache read ×0.1, output ×5 · context of a 1M window · /token-usage opens and closes
-        </Text>
+        <Box flexDirection="column" gap="xs">
+          <Text dimColor size="caption">● working: the session wrote to its transcript in the last 2 min · ○ idle</Text>
+          <Text dimColor size="caption">
+            Tokens are weighted by API price (input ×1, cache write ×1.25, cache read ×0.1, output ×5), so the biggest
+            number is the session that costs your plan the most. A long session rereading its cache counts far less
+            than raw tokens suggest.
+          </Text>
+          <Text dimColor size="caption">
+            Context %: how full the session's 1M-token context window is. From 70 % an idle session gets "compact",
+            which sends it /compact after you confirm.
+          </Text>
+          <Text dimColor size="caption">
+            Forecast: the average pace since the limit window started. /token-usage opens and closes this pane.
+          </Text>
+        </Box>
         {s.error && <Text color="error">{`Error: ${s.error}`}</Text>}
+        <Box flexDirection="row" gap={1} flexWrap="wrap">
+          <Text dimColor size="caption">by slibbinas ·</Text>
+          <Link href={REPO_URL} label="claude-token-usage" />
+          <Text dimColor size="caption">·</Text>
+          <Link href={AUTHOR_URL} label="github.com/slibbinas" />
+        </Box>
       </Box>
     )
   })
