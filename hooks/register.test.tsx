@@ -73,7 +73,11 @@ test('the pane draws the limits and the sessions', async ($, on) => {
     expect((await ui.find({ type: 'Text', text: /Release notes/ }))?.text).toBe('Release notes')
     expect((await ui.find({ type: 'Text', text: /^9\.0M$/ }))?.text).toBe('9.0M')
     expect((await ui.find({ type: 'Text', text: /^by slibbinas/ }))?.text).toBe('by slibbinas ·')
+    // The legend is folded until "Legend ▸" is pressed.
+    expect(await ui.find({ type: 'Text', text: /costs your plan the most/ })).toBeUndefined()
+    await ui.press({ key: 'Legend ▸' })
     expect((await ui.find({ type: 'Text', text: /costs your plan the most/ }))?.text).toContain('weighted by API price')
+    await ui.press({ key: 'Legend ▾' })
     await ui.unmount()
   }
 })

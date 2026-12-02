@@ -15,6 +15,8 @@ const AUTHOR_URL = 'https://github.com/slibbinas'
 const snapshot = atom({ plugin: 'token-usage', key: 'snapshot' } as const, null, { shape: 'snapshot-1' })
 const sortBy = atom({ plugin: 'token-usage', key: 'sortBy' } as const, 'hour' as Sort)
 // By default only working sessions are listed.
+// The legend is folded until opened.
+const showLegend = atom({ plugin: 'token-usage', key: 'showLegend' } as const, false)
 const filterBy = atom({ plugin: 'token-usage', key: 'filterBy' } as const, 'working' as Filter, { shape: 'filter-1' })
 
 const NODES = ['node', 'C:\\Program Files\\nodejs\\node.exe']
@@ -223,6 +225,7 @@ export const register: Register = on => {
     const s = await read($, snapshot)
     const sort = await read($, sortBy)
     const filter = await read($, filterBy)
+    const legend = await read($, showLegend)
 
     if (!s) return <Text dimColor>Counting…</Text>
 
@@ -356,6 +359,8 @@ export const register: Register = on => {
           </Box>
         </Box>
 
+        {switchTo(legend ? 'Legend ▾' : 'Legend ▸', false, () => update($, showLegend, v => !v))}
+        {legend && (
         <Box flexDirection="column" gap="xs">
           <Text dimColor size="caption">● working: the session wrote to its transcript in the last 2 min · ○ idle</Text>
           <Text dimColor size="caption">
@@ -371,6 +376,7 @@ export const register: Register = on => {
             Forecast: the average pace since the limit window started. /token-usage opens and closes this pane.
           </Text>
         </Box>
+        )}
         {s.error && <Text color="error">{`Error: ${s.error}`}</Text>}
         <Box flexDirection="row" gap={1} flexWrap="wrap">
           <Text dimColor size="caption">by slibbinas ·</Text>

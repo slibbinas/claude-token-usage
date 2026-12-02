@@ -35,6 +35,7 @@ declare module 'claude-code' {
       snapshot: Shaped<Snapshot | null>
       sortBy: Sort
       filterBy: Shaped<Filter>
+      showLegend: boolean
     }
   }
 }
