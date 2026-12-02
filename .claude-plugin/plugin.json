@@ -1,0 +1,9 @@
+{
+  "name": "token-usage",
+  "version": "1.0.0",
+  "description": "A pane with your plan limits, a forecast, and how many tokens each Claude Code session used in the last hour and day",
+  "author": { "name": "slibbinas" },
+  "license": "MIT",
+  "repository": "https://github.com/slibbinas/claude-token-usage",
+  "types": "./types/index.d.ts"
+}

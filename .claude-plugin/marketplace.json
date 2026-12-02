@@ -1,0 +1,16 @@
+{
+  "name": "claude-token-usage",
+  "owner": {
+    "name": "slibbinas"
+  },
+  "metadata": {
+    "description": "Token usage pane for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "token-usage",
+      "source": "./",
+      "description": "A pane with your plan limits, a forecast, and how many tokens each Claude Code session used in the last hour and day"
+    }
+  ]
+}
